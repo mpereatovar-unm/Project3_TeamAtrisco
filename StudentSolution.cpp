@@ -38,8 +38,8 @@ void solveProblems(WaterManager& manager)
             ctrl->closeGate("TO-1C");
 
             //Allow the second residents to receive water
-            ctrl->setOpening("CHK-1", 1.0);
-            ctrl->setOpening("CHK-2", 0.50);
+            ctrl->setOpening("CHK-1", 1.00);
+            ctrl->setOpening("CHK-2", 1.00);
 
             //Opening the turnouts for the remaining residents
             ctrl->openGate("TO-2A");
