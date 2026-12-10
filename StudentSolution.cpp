@@ -13,7 +13,7 @@ void solveProblems(WaterManager& manager)
     {
         int step = manager.getStepCount();
 
-        if (step < 15) 
+        if (step < 24) 
         {
             // close check gate to allow pressure
             ctrl->setOpening("CHK-1", 0.35);
@@ -29,6 +29,25 @@ void solveProblems(WaterManager& manager)
             ctrl->closeGate("TO-3A");
             ctrl->setOpening("CHK-2", 0.50);
         }
+
+        else
+        {
+            //Close the turnouts for the first residents and open the turnouts for the second residents
+            ctrl->closeGate("TO-1A");
+            ctrl->closeGate("TO-1B");
+            ctrl->closeGate("TO-1C");
+
+            //Allow the second residents to receive water
+            ctrl->setOpening("CHK-1", 1.0);
+            ctrl->setOpening("CHK-2", 0.50);
+
+            //Opening the turnouts for the remaining residents
+            ctrl->openGate("TO-2A");
+            ctrl->openGate("TO-2B");
+            ctrl->openGate("TO-3A");
+
+        }
+        
 
 		//maybe print each step
         std::cout<<"Step: " <<step <<std::endl;
