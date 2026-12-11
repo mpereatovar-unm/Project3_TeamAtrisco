@@ -1,3 +1,6 @@
+// Team Atrisco By:Monica Perea, David Simpson, Emmanuel Astorga
+
+
 #include "acequia_manager.h"
 #include "gate_controller.h"
 #include <iostream>
